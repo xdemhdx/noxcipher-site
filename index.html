@@ -242,6 +242,18 @@
     .proj h3 { margin: 6px 0 0; font-size: 22px; font-weight: 600; letter-spacing: -.02em; }
     .proj p { margin: 0; color: var(--muted); }
     .proj-list { margin: 6px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+    /* CCF Studio */
+    .ccf-frame { display: block; border: 1px solid var(--line-2); border-radius: 16px; background: var(--surface); overflow: hidden; transition: border-color .15s; }
+    .ccf-frame:hover { border-color: rgba(61,255,162,.35); }
+    .ccf-frame .card-head { display: flex; justify-content: space-between; gap: 12px; padding: 12px 18px; border-bottom: 1px solid var(--line); font: 500 12px var(--mono); color: var(--faint); }
+    .ccf-frame:hover .card-head span:first-child { color: var(--accent); }
+    .ccf-frame img { display: block; width: 100%; height: auto; aspect-ratio: 1600 / 960; object-fit: cover; object-position: top left; }
+    .ccf-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+    .ccf-step { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); padding: 20px 20px 22px; }
+    .ccf-step .num { font: 500 12px var(--mono); color: var(--faint); }
+    .ccf-step h3 { margin: 10px 0 6px; font-size: 17px; font-weight: 600; letter-spacing: -.01em; }
+    .ccf-step p { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.55; }
+    .ccf-foot { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; margin-top: 28px; }
     .proj-list li { font: 500 11.5px var(--mono); padding: 3px 8px; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--line); color: var(--muted); }
     footer { border-top: 1px solid var(--line); padding: 32px 0 48px; }
     .foot { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; align-items: flex-start; }
@@ -250,6 +262,7 @@
     .fine { margin-top: 14px; max-width: 520px; color: var(--faint); font-size: 13px; }
 
     @media (max-width: 1000px) {
+      .ccf-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .hero-grid, .lab, .sec-head, .dash-grid { grid-template-columns: 1fr; }
       .sec-head p { justify-self: start; }
       .hero { padding-top: 56px; }
@@ -267,6 +280,8 @@
       .nav-links.open a { padding: 12px; border-radius: 8px; color: var(--text); }
       .cap { grid-template-columns: 1fr; gap: 8px; padding: 26px 0; }
       .proj-grid { grid-template-columns: minmax(0, 1fr); }
+      .ccf-steps { grid-template-columns: minmax(0, 1fr); }
+      .ccf-frame .card-head span:last-child { display: none; }
       .kpis { grid-template-columns: 1fr 1fr; }
       .kpi strong { font-size: 22px; }
       .dash-body { padding: 12px; }
@@ -308,6 +323,7 @@
       </a>
       <nav class="nav-links" id="navLinks">
         <a href="#projects">Projects</a>
+        <a href="#ccf-studio">CCF Studio</a>
         <a href="#focus">Focus</a>
         <a href="#dashboards">Dashboards</a>
         <a href="#lab">Lab</a>
@@ -403,6 +419,32 @@
             <p>Copy-and-run Bash and PowerShell for Linux, Windows, Sentinel and firewalls, with options you fill in before copying.</p>
             <ul class="proj-list"><li>CEF forwarder health check</li><li>FortiGate &amp; PAN-OS backups</li><li>Sentinel ingestion report</li><li>Hardening baselines</li></ul>
           </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="ccf-studio" style="padding-top:0">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="label">CCF Studio</div>
+            <h2>Sentinel connectors,<br>without hand-written ARM.</h2>
+          </div>
+          <p>A visual builder for Microsoft Sentinel Codeless Connector Framework REST API connectors. Design the polling workflow, test the API, shape the table and export deployment-ready templates.</p>
+        </div>
+        <a class="ccf-frame" href="https://ccf.noxcipher.site" aria-label="Open CCF Studio">
+          <div class="card-head"><span>ccf.noxcipher.site</span><span>Synthetic example &middot; contoso.example</span></div>
+          <img src="img/ccf-studio.png" width="1600" height="960" loading="lazy" alt="CCF Studio workflow canvas with an API key connector: authentication, request, paging, response, DCR and custom table nodes." />
+        </a>
+        <div class="ccf-steps">
+          <div class="ccf-step"><span class="num">01</span><h3>Design</h3><p>Drag auth, request, paging and response nodes onto a canvas. Invalid links are blocked.</p></div>
+          <div class="ccf-step"><span class="num">02</span><h3>Test</h3><p>Call the real API from the playground and pick the events array from the response.</p></div>
+          <div class="ccf-step"><span class="num">03</span><h3>Shape</h3><p>Turn sample events into table columns, TimeGenerated and the DCR transform in KQL.</p></div>
+          <div class="ccf-step"><span class="num">04</span><h3>Export</h3><p>Validate, then download standalone or Content Hub ARM templates as one ZIP.</p></div>
+        </div>
+        <div class="ccf-foot">
+          <div class="tags"><span class="tag">RestApiPoller</span><span class="tag">DCR &amp; DCE</span><span class="tag">OAuth 2.0 &middot; API key &middot; JWT</span><span class="tag">Import existing connectors</span><span class="tag">MIT</span></div>
+          <a class="btn btn-solid btn-lg" href="https://ccf.noxcipher.site">Open CCF Studio &rarr;</a>
         </div>
       </div>
     </section>
@@ -544,7 +586,7 @@
       </div>
       <div style="text-align:right">
         <div class="foot-links">
-          <a href="https://tools.noxcipher.site">Tools</a><a href="https://scripts.noxcipher.site">Scripts</a><a href="#lab">Lab</a><a href="#about">About</a>
+          <a href="https://tools.noxcipher.site">Tools</a><a href="https://scripts.noxcipher.site">Scripts</a><a href="https://ccf.noxcipher.site">CCF Studio</a><a href="#lab">Lab</a><a href="#about">About</a>
         </div>
         <p class="fine">&copy; <span id="year"></span> NoxCipher</p>
       </div>
